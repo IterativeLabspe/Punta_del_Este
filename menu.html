@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menú - Punta del Este</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <nav class="site-nav" aria-label="Navegación principal">
+        <div class="site-nav__inner">
+            <h1 class="site-nav__brand">
+                <a href="menu.html" aria-label="Punta del Este, reiniciar filtros del menú">Punta del Este</a>
+            </h1>
+            <p class="site-nav__hours">
+                <span class="status-dot" aria-hidden="true"></span>
+                ATENDEMOS DE 9 AM A 5 PM
+            </p>
+            <div class="site-nav__links">
+                <!--
+                <a class="site-nav__link site-nav__link--call" href="tel:+51999999999">
+                    <span aria-hidden="true">☎</span>
+                    <span>Llamar</span>
+                </a>
+                -->
+                <a class="site-nav__link site-nav__link--whatsapp" href="https://wa.me/51999999999" target="_blank" rel="noopener noreferrer">
+                    <img src="img/whatsapp-ico.png" alt="">
+                    <span>WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <div class="hero-banner" role="img" aria-label="Portada del restaurante"></div>
+
+    <header class="profile-header">
+        <div class="logo-lockup">
+            <img src="img/logo.jpg" alt="Logo de Punta del Este">
+        </div>
+        <p class="store-subtitle">Restaurante - Cevichería</p>
+    </header>
+
+    <main class="container" id="menu">
+        <div class="search-bar-section">
+            <h2>Buscador</h2>
+            <div class="search-controls">
+                <input type="search" id="searchInput" class="search-input" placeholder="🔍 Buscar plato..." aria-label="Buscar platos">
+                <label class="filter-control">
+                    <span class="filter-control__icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" focusable="false">
+                            <path d="M3 5h18l-7 8v5l-4 2v-7L3 5z"></path>
+                        </svg>
+                    </span>
+                    <select id="categoryFilter" class="filter-select" aria-label="Filtrar por categoría">
+                        <option value="all">Filtrar: Todas las categorías</option>
+                    </select>
+                </label>
+            </div>
+        </div>
+
+        <div class="menu-sections" id="menuSections" aria-live="polite"></div>
+    </main>
+
+    <noscript>Activa JavaScript para consultar la carta y sus filtros.</noscript>
+
+    <script>
+        // Cada producto: [nombre, precio, descripción (opcional), imagen (opcional)].
+        const menu = [
+            {
+                id: "entradas",
+                name: "Entradas",
+                products: [
+                    ["Tiradito Punta del Este", "44.90", 
+                    "Láminas de pulpo y pescado a 2 tiempos, bañado en crema al olivo y ají amarillo.",
+                    "https://blog.renaware.com/wp-content/uploads/2018/01/Tiradito-3779-new-logo.jpg"],
+
+                    ["Pulpo al olivo", "44.90", 
+                    "Lámina de pulpo acompañada de crema al olivo, palta y galletas",
+                    "img/menu_img/pulpo_al_olivo.jpg"],
+
+                    ["Choritos a la chalaca", "29.90",
+                    "Frescos choritos con salsa chalaca: cebolla roja, tomate y ají picados. (8 unidades)",
+                    "img/menu_img/choritos_ala_chalaca.webp"
+                    ],
+
+                    ["Tequeños de:", "21.90",
+                    "Langostinos o pesca del día, empanizados en panko. \n(6 unidades)",
+                    "img/menu_img/tequeños.jpg"
+                    ],
+
+                    ["Langostinos al panko", "24.90",
+                    "Crocantes langostinos empanizados en pancko. \n(6 unidades)",
+                    "img/menu_img/langostinos_panko.jpg"
+                    ]
+                ]
+            },
+            {
+                id: "causas",
+                name: "Causas",
+                products: [
+                    ["Causa \nRellena de cangrejo o pulpo", "39.90",
+                    "", "img/menu_img/Causa_Cangrejo.webp"
+                    ],
+
+                    ["Causa \nRellena de langostinos o pescado", "29.90",
+                        "", "img/menu_img/cuasa_langostinos.jpeg"
+                    ],
+
+                    ["Causa carretillera", "49.90",
+                    "Rellena de pescado, bañada en ceviche y acompañada con chicharón de pota.",
+                    "img/menu_img/causa_carretillera.jpg"
+                    ]
+                ]
+            },
+            {
+                id: "leche-de-tigre",
+                name: "Leche de tigre",
+                products: [
+                    ["Clásica", "19.90",
+                        "Concentrado de pescado con chicharrones de pota.",
+                        "img/menu_img/leche_tigre_clasica.webp"
+                    ],
+
+                    ["Carretillera", "26.90",
+                        "Concentrado de pescado con chicharrones de calamar y langostino.",
+                        "img/menu_img/leche_tigre_carretillera.webp"
+                    ],
+
+                    ["Punta del Este", "24.90",
+                        "Concentrado de mariscos selectos y pescado.",
+                        "img/menu_img/leche_tigre_punta.jpg"
+                    ],
+
+                    ["Pantera", "32.90",
+                        "Concentrado de conchas negras.",
+                        "img/menu_img/leche_tigre_pantera.webp"
+                    ]
+                ]
+            },
+            {
+                id: "arroces",
+                name: "Arroces",
+                products: [
+                    ["Langostino al panko", "44.90",
+                        "Arroz cremoso a base de salsa madre acompañado con langostinos crocantes.",
+                        "https://i.ytimg.com/vi/l9bDi6WAwPM/maxresdefault.jpg"
+                    ],
+
+                    ["Arroz con mariscos", "44.90",
+                        "Arroz cremoso a base de salsa madre y mariscos selectos con salsa criolla.",
+                        "https://meri.pe/wp-content/uploads/2023/02/arroz-con-mariscos.jpeg"
+                    ],
+
+                    ["Chaufa de mariscos", "42.90",
+                        "Arroz al wok con mariscos y un toque oriental.",
+                        "https://comedera.com/wp-content/uploads/sites/9/2022/02/arroz-chaufa-de-mariscos.jpg"
+                    ],
+                    
+                    ["Chaufa de pescado", "39.90",
+                        "Arroz al wok con pesca del dia crujiente y un toque oriental.",
+                        "img/menu_img/chaufa_pescado.jpg"
+                    ],
+                    
+                ]
+            },
+            {
+                id: "pesca-del-dia",
+                name: "Pesca del día",
+                products: [
+                    ["Chita frita entera", "65.90",
+                        "Servida con arroz yucas fritas y salsa criolla.",
+                        "https://tofuu.getjusto.com/orioneat-local/resized2/vzgmntBKuHJneSGPq-x-2400.webp"
+                    ],
+                    
+                    ["Cabrilla frita entera", "52.90",
+                        "Con arroz, yucas fritas y salsa criolla.",
+                        "https://tofuu.getjusto.com/orioneat-local/resized2/KPzApptF2PpWv8B8t-2400-x.webp"
+                    ]
+                ]
+            },
+            {
+                id: "filete-de-pescado",
+                name: "Filete de pescado",
+                products: [
+                    ["Al ajo", "41.90",
+                        "Acompañado de arroz, papas doradas y hojuelas de ajos",
+                        "https://peopleenespanol.com/thmb/X5ocogsow6zhehhd-6QtoT0rxlI=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/pescado-al-mojo-de-ajo-fc3a1cil-2000-a75cfe005b9b4125afbb52212dbf7b71.jpg"
+                    ],
+
+                    ["A lo oriental", "41.90",
+                        "A la plancha, bañado en salsa y verduras orientales, servido con chaufa",
+                        "img/menu_img/pescado_oriental.webp"
+                    ],
+                    
+                    ["A lo macho", "49.90",
+                        "Pescado a la plancha bañado en salsa de mariscos, acompañado de papas doradas y arroz",
+                        "img/menu_img/pescado_alo_macho.webp"
+                    ],
+                    
+                    ["Salsa de champiñones", "42.90",
+                        "A la plancha bañado en salsa de champiñones, acompañado de arroz y papas doradas",
+                        "img/menu_img/pescado_champiñones.webp"
+                    ],
+                    
+                    ["Apanado o milanesa", "39.90",
+                        "Con arroz, yucas doradas y salsa criolla",
+                        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQAZu0eiRpzjUYFsUAKByYvi0rKrfG8kNQQbK0_xrxzXwmM2b_dYz-9vIU&s=10"
+                    ],
+                    
+                    ["A la plancha", "41.90",
+                        "Acompañado de ensalada fresca y papas",
+                        "https://www.hola.com/horizon/original_aspect_ratio/08c529566355-salmon-verduras-z.jpg"
+                    ],
+                    
+                    ["Picante de pescado", "41.90",
+                        "Filete a la plancha bañado en salsa de mariscos con un toque picante (con arroz y papas doradas)",
+                        "img/menu_img/pescado_picante.webp"
+                    ]
+                ]
+            },
+            {
+                id: "chicharron",
+                name: "Chicharrón",
+                products: [
+                    ["De calamar", "47.90",
+                        "Con yucas fritas, salsa criolla y yuyo frito",
+                        "https://es.cravingsjournal.com/wp-content/uploads/2018/07/chicharron-de-calamar-3.jpg"
+                    ],
+                    
+                    ["Especial", "49.90",
+                        "Mariscos selectos y pescado con yucas fritas, salsa criolla y yuyo frito",
+                        "https://tofuu.getjusto.com/orioneat-local/resized2/9FNb6fcd7RRKcsKRn-x-1448.webp"
+                    ],
+                    
+                    ["Pesca del día", "44.90",
+                        "",
+                        "https://i.ytimg.com/vi/TaTLMSrT8ao/maxresdefault.jpg"
+                    ]
+                ]
+            },
+            {
+                id: "jalea",
+                name: "Jalea",
+                products: [
+                    ["Pesca del día", "45.90",
+                        "Pescado crocante bañado en salsa criolla acevichada, con yuca frita",
+                        "img/menu_img/jalea_pesca_dia.webp"
+                    ],
+                    
+                    ["Especial", "49.90",
+                        "Mariscos selectos crocantes bañados en salsa criolla acevichada con yuca frita",
+                        "https://comedera.com/wp-content/uploads/sites/9/2022/06/jalea-mixta.jpg"
+                    ],
+                    
+                    ["Punta del Este", "59.90",
+                        "Cabrilla frita entera, acompañada de mariscos crocantes bañados en salsa criolla acevichada con yucas y leche de tigre en shot",
+                        "img/menu_img/jalea_punta_este.webp"
+                    ]
+                ]
+            },
+            {
+                id: "parihuela",
+                name: "Parihuela",
+                products: [
+                    ["De cabrilla entera", "59.90",
+                        "Concentrado de caldo de pescado con mariscos selectos, salsa madre de la casa y toque picante",
+                        "https://tofuu.getjusto.com/orioneat-local/resized2/zNy8zKcNFTkPsHHRe-2400-x.webp"
+                    ],
+                    
+                    ["De pescado", "49.90",
+                        "Concentrado de caldo de pescado con mariscos selectos, salsa madre de la casa y toque picante",
+                        "https://tofuu.getjusto.com/orioneat-local/resized2/vSZLvGQLHB2y3pTK8-2400-x.webp"
+                    ]
+                ]
+            },
+            {
+                id: "chupe",
+                name: "Chupe",
+                products: [
+                    ["De camarones", "54.90",
+                        "Concentrado a base de leche, huevo, arroz y camarones selectos",
+                        "https://cdn.blog.paulinacocina.net/wp-content/uploads/2024/03/chupe-de-camaron-Paulina-Cocina-Recetas-Cocina-Recetas-1-1722430347.jpg"
+                    ],
+
+                    ["De pescado", "43.90",
+                        "Concentrado con filete de pescado, leche, huevo, choclo y arroz",
+                        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQkD6H3_57B499VQaxEkmXTIgk9-2O3VNc1V8tQF__7cqVn1i5q3gxFxME&s=10"
+                    ]
+                ]
+            },
+            {
+                id: "sudado",
+                name: "Sudado",
+                products: [
+                    ["De cabrilla", "52.90",
+                        "Servido con yucas, arroz y pescado entero",
+                        "img/menu_img/sudado_cabrilla.webp"
+                    ],
+
+                    ["Tradicional", "43.90",
+                        "Servido con yucas, arroz y filete de pescado",
+                        "img/menu_img/sudado_tradicional.webp"
+                    ]
+                ]
+            },
+            {
+                id: "fetuccini",
+                name: "Fetuccini",
+                products: [
+                    ["A la huancaína", "39.90",
+                        "Con milanesa de pescado",
+                        "img/menu_img/fetuccini_huancaina.webp"
+                    ],
+                    
+                    ["Al pesto", "39.90",
+                        "Con milanesa de pescado",
+                        "img/menu_img/fetuccini_pesto.webp"
+                    ],
+                    
+                    ["Con lomo saltado", "45.90",
+                        "A la huancaína bañado en lomo fino saltado",
+                        "https://tofuu.getjusto.com/orioneat-local/resized2/A594fQRGFw7gmNPnw-1254-x.webp"
+                    ]
+                ]
+            },
+            {
+                id: "risotto",
+                name: "Risotto",
+                products: [
+                    ["Con pescado a la plancha", "43.90",
+                        "Cremoso arroz acompañado de un filete de pescado",
+                        "img/menu_img/risotto_pescado.webp"
+                    ],
+                    
+                    ["Con lomo saltado", "45.90",
+                        "Cremoso arroz acompañado de lomo saltado criollo",
+                        "https://images.ckbk.com/eyJrZXkiOiJpbWFnZXMvcGVydTQ1NDMzYzEwczAwMXIwMDdnMDEuanBnIiwiZWRpdHMiOnsicmVzaXplIjp7IndpdGhvdXRFbmxhcmdlbWVudCI6dHJ1ZSwid2lkdGgiOjEwMjQsImhlaWdodCI6MTAyNCwiZml0IjoiY292ZXIiLCJwb3NpdGlvbiI6ImVudHJvcHkifX19"
+                    ],
+                    
+                    ["Con mariscos", "44.90",
+                        "Cremoso arroz con mariscos selectos",
+                        "https://conzazoni.com/clubpasta/wp-content/uploads/2023/06/Risotto-de-mar-a-la-pannarosa-1.png"
+                    ]
+                ]
+            },
+            {
+                id: "tacu-tacu",
+                name: "Tacu Tacu",
+                products: [
+                    ["En salsa de mariscos selectos", "44.90",
+                        "",
+                        "https://i.ytimg.com/vi/lEqExbZoVPQ/maxresdefault.jpg"
+                    ],
+                    
+                    ["Con lomo saltado", "45.90",
+                        "",
+                        "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRXq1GCF4vh2UfpB5uXb447CGuumLC4LuZZ-whzdA3dv0TzJ7ajxMCpNim0&s=10"
+                    ],
+                    
+                    ["Con pescado a la plancha", "43.90",
+                        "",
+                        "img/menu_img/tacu_tacu_plancha.webp"
+                    ]
+                ]
+            },
+            {
+                id: "parrilla",
+                name: "Parrilla",
+                products: [
+                    ["De pulpo", "59.90",
+                        "Con verduras salteadas y papas a la parrilla",
+                        "https://notasdecata.pe/cdn/shop/articles/ndc-parrilladas-2026-32-7863c68dc8.png?v=1790416378&width=1200"
+                    ],
+                    
+                    ["De pescado", "43.90",
+                        "",
+                        "https://meatmaster.pe/wp-content/uploads/2024/05/Pescadoalaparrilla-1.jpg"
+                    ],
+                    
+                    ["Mar y tierra", "69.90",
+                        "",
+                        "https://images.ctfassets.net/ttw7uwgviuml/5spuOjI2zPh6fSYM8YRQp7/8781642bb0a275c4b939cf2668cdf04d/ChatGPT_Image_22_dic_2025__02_34_21_p.m..png?fm=webp"
+                    ]
+                ]
+            },
+            {
+                id: "rondas-marinas",
+                name: "Rondas marinas",
+                products: [
+                    ["Punta del Este", "94.90",
+                        "Causa de pescado, langostinos al panko, arroz con mariscos, ceviche y tequeños de langostinos",
+                        ""
+                    ],
+                    
+                    ["Ronda mixta", "94.90",
+                        "Choritos a la chalaca, chaufa de pescado, arroz con mariscos, ceviche y tiradito",
+                        ""
+                    ],
+                    
+                    ["Pesca del día", "79.90",
+                        "Ceviche, chaufa, chicharrón, causa y tiradito",
+                        ""
+                    ],
+                    
+                    ["Carretillera", "69.90",
+                        "Choritos a la chalaca, ceviche de pota, chicharrón de pota, causa de pescado y tiradito",
+                        ""
+                    ]
+                ]
+            },
+            {
+                id: "trio-marino",
+                name: "Trío marino",
+                products: [
+                    ["Punta del Este", "51.90",
+                        "Causa de langostinos, ceviche de pescado y langostinos al panko",
+                        "img/menu_img/trio_punta_este.webp"
+                    ],
+                    
+                    ["Especial", "49.90",
+                        "Arroz con mariscos, causa de pescado y ceviche",
+                        "https://tofuu.getjusto.com/orioneat-local/resized2/JfnvvvQ8amqmbhToa-2400-x.webp"
+                    ],
+                    
+                    ["Tradicional", "49.90",
+                        "Arroz con mariscos, ceviche y chicharrón de pescado",
+                        "img/menu_img/trio_tradicional.webp"
+                    ],
+                    
+                    ["Carretillero", "39.90",
+                        "Chaufa de pescado, ceviche y chicharrón de pota",
+                        "https://aceleralastatic.nyc3.cdn.digitaloceanspaces.com/files/uploads/2823/1590615819-26-foto-4-png.png"
+                    ],
+
+                    ["De Verano", "39.90",
+                        "Choritos a la chalaca, ceviche y causa de pescado",
+                        "img/menu_img/trio_verano.webp"
+                    ]
+                ]
+            },
+            {
+                id: "duo-marino",
+                name: "Dúo marino",
+                products: [
+                    ["Punta del Este", "49.90",
+                        "Causa con ceviche de pescado",
+                        "img/menu_img/duo_punta_este.webp"
+                    ],
+                    
+                    ["Oriental", "43.90",
+                        "Ceviche y chaufa de pescado",
+                        "img/menu_img/duo_oriental.webp"
+                    ],
+                    
+                    ["Clásico", "46.90",
+                        "Ceviche y chicharrón de pescado",
+                        "img/menu_img/duo_clasico.png"
+                    ],
+                    
+                    ["Dúo Doña Tere", "48.90",
+                        "Ceviche de conchas negras y chicharrón de pescado",
+                        "img/menu_img/duo_doña_tere.webp"
+                    ],
+                    
+                    ["Dúo Mar Pacífico", "59.90",
+                        "Ceviche de pulpo y pescado con chicharrón de calamar",
+                        "img/menu_img/duo_pacifico.webp"
+                    ],
+                    
+                    ["Dúo Carretillero", "46.90",
+                        "Ceviche de pescado con chicharrón de calamar",
+                        "img/menu_img/duo_carrillero.webp"
+                    ],
+                    
+                    ["Dúo Pesca del día", "39.90",
+                        "Ceviche con chicharrón mixto",
+                        "img/menu_img/duo_pesca_dia.webp"
+                    ]
+                ]
+            },
+            {
+                id: "menu-kids",
+                name: "Menú Kids",
+                products: [
+                    ["Chicharrón de pollo", "29.90",
+                        "Con papas fritas y arroz",
+                        "img/menu_img/chicharron_pollo.jpg"
+                    ],
+                    
+                    ["Milanesa junior", "33.90",
+                        "De pescado con papas fritas y arroz",
+                        "img/menu_img/milanesa_junior2.jpg"
+                    ],
+                    
+                    ["Fetuccini al pesto", "33.90",
+                        "Con milanesa de pescado",
+                        "img/menu_img/fetuccini_pesto.webp"
+                    ]
+                ]
+            },
+            {
+                id: "criollos",
+                name: "Criollos",
+                products: [
+                    ["Lomo saltado", "45.90",
+                        "A base de lomo fino",
+                        "img/menu_img/lomo_saltado.png"
+                    ],
+                    
+                    ["Pollo a la plancha", "33.90",
+                        "Con ensalada fresca y papas",
+                        "img/menu_img/pollo_plancha.webp"
+                    ],
+                    
+                    ["Arroz con pato", "44.90",
+                        "",
+                        "img/menu_img/arroz_pato.webp"
+                    ],
+                    
+                    ["Seco de cabrito", "41.90",
+                        "",
+                        "img/menu_img/seco_cabrito.jpg"
+                    ],
+                    
+                    ["Dúo criollo", "41.90",
+                        "Lomo saltado acompañado de causa de pollo",
+                        "img/menu_img/duo_criollo.webp"
+                    ]
+                ]
+            },
+            {
+                id: "ceviche",
+                name: "Ceviche",
+                products: [
+                    ["Punta del Este", "59.90",
+                        "Pulpo y pescado, acompañado de conchas negras",
+                        "img/menu_img/ceviche_punta.jpg"
+                    ],
+                    
+                    ["Tradicional", "49.90",
+                        "Pesca del día con camote glaseado y choclo",
+                        "img/menu_img/ceviche_clasico.jpg"
+                    ],
+                    
+                    ["Mixto", "51.90",
+                        "Pescado y mariscos",
+                        "img/menu_img/ceviche_mixto.jpg"
+                    ]
+                ]
+            },
+            {
+                id: "regional",
+                name: "Regional",
+                products: [
+                    ["Ceviche del Inka", "52.90",
+                        "Langostinos y pescado en crema ahumada de rocoto",
+                        "img/menu_img/ceviche_inca.jpg"
+                    ],
+                    
+                    ["Trucha frita", "41.90",
+                        "Con papas doradas, arroz y salsa criolla",
+                        "img/menu_img/trucha_frita.jpg"
+                    ]
+                ]
+            },
+            {
+                id: "bebidas",
+                name: "Bebidas",
+                products: [
+                    ["Gaseosa personal", "5.90",
+                        "",
+                        "img/menu_img/gaseosa_personal.jpg"
+                    ],
+                    
+                    ["Agua mineral personal", "4.90",
+                        "",
+                        "img/menu_img/agua.jpg"
+                    ],
+                    
+                    ["Chicha, maracuyá o limonada 1 L", "18.90",
+                        "",
+                        "img/menu_img/chicha.webp"
+                    ],
+                    
+                    ["Maracumango o maracupiña 1 L", "22.90",
+                        "",
+                        "img/menu_img/maracumango.jpg"
+                    ],
+                    
+                    ["Limonada c/coco o piña 1 L", "22.90",
+                        "",
+                        "img/menu_img/limonada.jpg"
+                    ],
+                    
+                    ["Cervezas nacionales 330 ml", "11.90",
+                        "",
+                        "img/menu_img/cervezas.jpg"
+                    ],
+                    
+                    ["Cervezas importadas 330 ml", "13.90",
+                        "",
+                        "img/menu_img/cervezas_importadas.webp"
+                    ]
+                ]
+            },
+            {
+                id: "cocteles",
+                name: "Cócteles",
+                products: [
+                    ["Maracuyá sour", "25.90",
+                        "",
+                        "img/menu_img/maracuya_sour.jpg"
+                    ],
+                    
+                    ["Chilcano de maracuyá", "22.90",
+                        "",
+                        "img/menu_img/chilcano_maracuya.png"
+                    ],
+                    
+                    ["Pisco sour", "24.90",
+                        "",
+                        "img/menu_img/pisco_sour.png"
+                    ],
+                    
+                    ["Algarrobina", "23.90",
+                        "",
+                        "img/menu_img/algarrobina.png"
+                    ],
+                    
+                    ["Promo chilcano 2x", "35.90",
+                        "",
+                        "img/menu_img/chilcano.webp"
+                    ],
+                    
+                    ["Piña colada", "25.90",
+                        "",
+                        "img/menu_img/piña_colada.jpg"
+                    ]
+                ]
+            }
+        ];
+
+        const searchInput = document.getElementById("searchInput");
+        const categoryFilter = document.getElementById("categoryFilter");
+        const menuSections = document.getElementById("menuSections");
+
+        function normalizeText(value) {
+            return value.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+        }
+
+        function categoryFromUrl() {
+            const categoryId = new URLSearchParams(window.location.search).get("categoria");
+            return menu.some(category => category.id === categoryId) ? categoryId : "all";
+        }
+
+        function createProductCard(product) {
+            const [name, price, productDescription = "", productImage] = product;
+            const card = document.createElement("article");
+            card.className = "product-card";
+            card.dataset.name = normalizeText(name);
+
+            const details = document.createElement("div");
+            const imageWrapper = document.createElement("div");
+            imageWrapper.className = "product-img-wrapper";
+
+            const image = document.createElement("img");
+            image.src = productImage || `https://placehold.co/600x450/png?text=${encodeURIComponent(name)}`;
+            image.alt = name;
+            image.loading = "lazy";
+            imageWrapper.appendChild(image);
+
+            const productName = document.createElement("h4");
+            productName.className = "product-name";
+            productName.textContent = name;
+
+            const productPrice = document.createElement("p");
+            productPrice.className = "product-price";
+            productPrice.textContent = `S/ ${price}`;
+
+            const description = document.createElement("p");
+            description.className = "product-description";
+            description.textContent = productDescription;
+
+            details.append(imageWrapper, productName,description, productPrice);
+            card.appendChild(details);
+            return card;
+        }
+
+        function renderMenu() {
+            const query = normalizeText(searchInput.value.trim());
+            const selectedCategory = categoryFilter.value;
+            const fragment = document.createDocumentFragment();
+
+            menu.forEach(category => {
+                if (selectedCategory !== "all" && selectedCategory !== category.id) {
+                    return;
+                }
+
+                const categoryMatchesQuery = normalizeText(category.name).includes(query);
+                const products = category.products.filter(([name]) =>
+                    !query || categoryMatchesQuery || normalizeText(name).includes(query)
+                );
+
+                if (products.length === 0) {
+                    return;
+                }
+
+                const section = document.createElement("section");
+                section.className = "category-section";
+                section.dataset.category = category.id;
+
+                const header = document.createElement("div");
+                header.className = "category-header";
+
+                const title = document.createElement("h3");
+                title.className = "category-title";
+                title.textContent = category.name;
+
+                header.append(title);
+
+                const productsGrid = document.createElement("div");
+                productsGrid.className = "products-grid";
+                products.forEach(product => productsGrid.appendChild(createProductCard(product)));
+
+                section.append(header, productsGrid);
+                fragment.appendChild(section);
+            });
+
+            menuSections.replaceChildren(fragment);
+        }
+
+        menu.forEach(category => {
+            const option = document.createElement("option");
+            option.value = category.id;
+            option.textContent = category.name;
+            categoryFilter.appendChild(option);
+        });
+
+        categoryFilter.value = categoryFromUrl();
+        searchInput.addEventListener("input", renderMenu);
+        categoryFilter.addEventListener("change", () => {
+            const url = new URL(window.location.href);
+            const categoryId = categoryFilter.value;
+
+            if (categoryId === "all") {
+                url.searchParams.delete("categoria");
+            } else {
+                url.searchParams.set("categoria", categoryId);
+            }
+
+            window.history.pushState({ categoryId }, "", url);
+            renderMenu();
+        });
+        window.addEventListener("popstate", () => {
+            categoryFilter.value = categoryFromUrl();
+            renderMenu();
+        });
+        renderMenu();
+    </script>
+</body>
+</html>
